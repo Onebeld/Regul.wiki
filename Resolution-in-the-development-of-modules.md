@@ -5,10 +5,11 @@ This page provides general rules for module development. These are necessary so 
 ```cs
 public string Version { get; } = "0.2.0.0";
 ```
-* When you create an archive, never create a folder, and in the folder module, when you open the archive, the user should immediately see the dll-file. Reason: technical features of the Regul module updater (The second example would be correct)
+* Your module must be packed in a ZIP archive with Deflate (or Deflate64) compression type. The location of the module must be of this type:
 
-![image](https://user-images.githubusercontent.com/44552715/154985900-04a42af9-1168-48f4-ac4f-6203757766ce.png)
-![image](https://user-images.githubusercontent.com/44552715/154986159-ba3ed913-be1e-4ba4-b018-8893a0f15f86.png)
+`Author\YourModule\*all files for module*`
+
+This ensures that modules can be safely updated and removed
 
 ### Recommended (but not required):
 * Specify which languages your module supports and specify your path to the localization files (you need to create a separate folder).
